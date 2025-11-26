@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <title>Tetris Leaderboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="mdc-card board-panel">
+        <header class="card-header">
+          <h1 class="mdc-typography--headline4">Tetris</h1>
+          <p class="mdc-typography--body1">
+            スコアを叩き出してランキングに登録しよう
+          </p>
+        </header>
+        <div class="canvas-wrapper">
+          <canvas id="board" width="300" height="600"></canvas>
+        </div>
+        <div class="controls" aria-label="mobile controls">
+          <button
+            class="mdc-button mdc-button--outlined"
+            type="button"
+            data-action="left"
+          >
+            <span class="mdc-button__ripple"></span>
+            <span class="mdc-button__label">←</span>
+          </button>
+          <button
+            class="mdc-button mdc-button--outlined"
+            type="button"
+            data-action="rotate"
+          >
+            <span class="mdc-button__ripple"></span>
+            <span class="mdc-button__label">⟳</span>
+          </button>
+          <button
+            class="mdc-button mdc-button--outlined"
+            type="button"
+            data-action="right"
+          >
+            <span class="mdc-button__ripple"></span>
+            <span class="mdc-button__label">→</span>
+          </button>
+          <button
+            class="mdc-button mdc-button--outlined"
+            type="button"
+            data-action="down"
+          >
+            <span class="mdc-button__ripple"></span>
+            <span class="mdc-button__label">↓</span>
+          </button>
+        </div>
+        <div class="stats">
+          <div class="stat-item">
+            <span class="mdc-typography--body2 stat-label">スコア</span>
+            <span class="mdc-typography--headline6 stat-value" id="score"
+              >0</span
+            >
+          </div>
+          <div class="stat-item">
+            <span class="mdc-typography--body2 stat-label">レベル</span>
+            <span class="mdc-typography--headline6 stat-value" id="level"
+              >1</span
+            >
+          </div>
+          <div class="stat-item">
+            <span class="mdc-typography--body2 stat-label">ライン</span>
+            <span class="mdc-typography--headline6 stat-value" id="lines"
+              >0</span
+            >
+          </div>
+        </div>
+        <button class="mdc-button mdc-button--raised" id="reset">
+          <span class="mdc-button__ripple"></span>
+          <span class="mdc-button__label">リセット</span>
+        </button>
+      </section>
+      <section class="mdc-card leaderboard-panel">
+        <h2 class="mdc-typography--headline5">ランキング</h2>
+        <ol id="leaderboard" class="mdc-list"></ol>
+        <form id="score-form" class="score-form">
+          <div class="mdc-text-field mdc-text-field--outlined">
+            <input
+              type="text"
+              class="mdc-text-field__input"
+              name="player"
+              maxlength="24"
+              required
+            />
+            <div class="mdc-notched-outline">
+              <div class="mdc-notched-outline__leading"></div>
+              <div class="mdc-notched-outline__notch">
+                <label class="mdc-floating-label">プレイヤー名</label>
+              </div>
+              <div class="mdc-notched-outline__trailing"></div>
+            </div>
+          </div>
+          <div
+            class="mdc-text-field mdc-text-field--outlined mdc-text-field--disabled"
+          >
+            <input
+              type="number"
+              class="mdc-text-field__input"
+              name="score"
+              readonly
+            />
+            <div class="mdc-notched-outline">
+              <div class="mdc-notched-outline__leading"></div>
+              <div class="mdc-notched-outline__notch">
+                <label class="mdc-floating-label">スコア</label>
+              </div>
+              <div class="mdc-notched-outline__trailing"></div>
+            </div>
+          </div>
+          <button class="mdc-button mdc-button--raised" type="submit">
+            <span class="mdc-button__ripple"></span>
+            <span class="mdc-button__label">ランキングに登録</span>
+          </button>
+        </form>
+        <div class="mdc-snackbar" id="status-snackbar">
+          <div class="mdc-snackbar__surface">
+            <div class="mdc-snackbar__label" id="status"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
